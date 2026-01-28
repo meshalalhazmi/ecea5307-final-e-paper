@@ -1,7 +1,7 @@
 CC ?= $(TARGET_CC)
 CFLAGS ?= -O2 -Wall -Wextra -std=c11
 CFLAGS += -DRPI -DUSE_DEV_LIB
-CPPFLAGS ?= -Iinclude
+CPPFLAGS += -Iinclude
 LDFLAGS ?=
 
 THIRD_PARTY_DIR = third_party/waveshare_e_paper/RaspberryPi_JetsonNano/c/lib
@@ -22,7 +22,7 @@ SRCS = \
 	$(THIRD_PARTY_DIR)/Config/RPI_gpiod.c \
 	$(THIRD_PARTY_DIR)/GUI/GUI_Paint.c \
 	$(THIRD_PARTY_DIR)/Fonts/font24.c \
-	$(THIRD_PARTY_DIR)/e-Paper/EPD_4in2_V2.c
+	$(THIRD_PARTY_DIR)/e-Paper/EPD_4in2.c
 
 OBJS = $(SRCS:.c=.o)
 

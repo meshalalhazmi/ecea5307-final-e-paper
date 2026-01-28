@@ -115,11 +115,18 @@ parameter:
 void EPD_4IN2_V2_ReadBusy(void)
 {
     Debug("e-Paper busy\r\n");
+    int timeout = 500; // 500 * 10ms = 5s
     while(DEV_Digital_Read(EPD_BUSY_PIN) == 1) {      //LOW: idle, HIGH: busy
+        if (timeout-- <= 0) {
+            Debug("e-Paper busy timeout\r\n");
+            break;
+        }
         DEV_Delay_ms(10);
     }
     Debug("e-Paper busy release\r\n");
 }
+
+
 
 /******************************************************************************
 function :	Turn On Display

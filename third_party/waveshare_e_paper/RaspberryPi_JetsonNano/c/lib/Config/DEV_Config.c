@@ -229,51 +229,9 @@ void DEV_Delay_ms(UDOUBLE xms)
 
 static int DEV_Equipment_Testing(void)
 {
-	FILE *fp;
-	char issue_str[64];
-
-	fp = fopen("/etc/issue", "r");
-	if (fp == NULL) {
-		Debug("Unable to open /etc/issue");
-		return -1;
-	}
-	if (fread(issue_str, 1, sizeof(issue_str), fp) <= 0) {
-		Debug("Unable to read from /etc/issue");
-		return -1;
-	}
-	issue_str[sizeof(issue_str)-1] = '\0';
-	fclose(fp);
-
-	printf("Current environment: ");
-#ifdef RPI
-	char systems[][10] = {"Raspbian", "Debian", "NixOS", "Buildroot"};
-	int detected = 0;
-	for(int i=0; i<3; i++) {
-		if (strstr(issue_str, systems[i]) != NULL) {
-			printf("%s\n", systems[i]);
-			detected = 1;
-		}
-	}
-	if (!detected) {
-		printf("not recognized\n");
-		printf("Built for Raspberry Pi, but unable to detect environment.\n");
-		printf("Perhaps you meant to 'make JETSON' instead?\n");
-		return -1;
-	}
-#endif
-#ifdef JETSON
-	char system[] = {"Ubuntu"};
-	if (strstr(issue_str, system) != NULL) {
-		printf("%s\n", system);
-	} else {
-		printf("not recognized\n");
-		printf("Built for Jetson, but unable to detect environment.\n");
-		printf("Perhaps you meant to 'make RPI' instead?\n");
-		return -1;
-	}
-#endif
 	return 0;
 }
+
 
 
 
